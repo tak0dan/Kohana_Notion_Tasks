@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 from zipfile import ZIP_DEFLATED, ZipFile
 import xml.etree.ElementTree as ET
 
@@ -32,78 +33,108 @@ slides = [
         "sources": "Джерела: Frenken & Schor (2017); OECD (2026), цифрові платформи та міжнародні ринки.",
     },
     {
-        "section": "01 · ПОНЯТТЯ",
-        "title": "Ядро шерингу — тимчасовий доступ до ресурсу, що простоює",
+        "section": "01 · ПОНЯТТЯ Й МЕЖІ",
+        "title": "Спільний доступ, платформний бізнес і гіг-праця — різні явища",
         "kind": "taxonomy",
         "items": [
-            ("P2P-ОРЕНДА", "Власник надає житло, авто чи річ у тимчасове користування."),
-            ("СПІЛЬНИЙ ПАРК", "Оператор дає доступ до флоту авто або обладнання без купівлі."),
-            ("ПЛАТФОРМНА ПРАЦЯ", "Застосунок зводить клієнта з виконавцем; це не завжди шеринг активу."),
+            ("P2P-ДОСТУП", "Людина тимчасово здає вільне житло, авто чи річ іншій людині."),
+            ("СПІЛЬНЕ КОРИСТУВАННЯ", "Кілька людей користуються активом оператора замість окремої купівлі."),
+            ("ПЛАТФОРМНА ПРАЦЯ", "Застосунок організує роботу виконавця; спільний актив може бути відсутнім."),
         ],
-        "takeaway": "Ключова межа: що саме ділиться — актив, місткість чи праця?",
+        "takeaway": "Вузьке визначення: тимчасовий доступ до недовантаженого фізичного активу.",
+        "detail": "Тому оренда вільної кімнати й поїздка на замовлення мають різну економічну логіку, навіть якщо обидві проходять через застосунок.",
         "sources": "Джерела: Frenken & Schor (2017); Schor & Cansoy (2019).",
     },
     {
-        "section": "02 · МЕХАНІЗМ",
-        "title": "Платформа скорочує витрати пошуку — і контролює доступ до клієнта",
+        "section": "02 · МЕХАНІЗМ ПЛАТФОРМИ",
+        "title": "Платформа зменшує витрати пошуку, але встановлює правила доступу",
         "kind": "flow",
-        "steps": ["ПОСТАЧАЛЬНИК\nактив / послуга", "ПЛАТФОРМА\nпошук · рейтинг · оплата", "КОРИСТУВАЧ\nдоступ / бронювання"],
+        "steps": ["ПОСТАЧАЛЬНИК\nактив / послуга", "ПЛАТФОРМА\nпошук · перевірка · оплата", "КОРИСТУВАЧ\nдоступ / бронювання"],
         "bottom": [
-            ("ЕФЕКТ МЕРЕЖІ", "Більше пропозицій приваблює більше клієнтів — і навпаки."),
-            ("ЦІНА ЗАЛЕЖНОСТІ", "Комісії, правила видимості й рейтинги посилюють владу посередника."),
+            ("ЯК ВИНИКАЄ ЦІННІСТЬ", "Пошук, узгодження, оплата й відгуки дешевші, ніж на розрізненому ринку."),
+            ("ДЕ ВИНИКАЄ ВЛАДА", "Комісії, ранжування та блокування акаунтів контролює посередник."),
         ],
+        "detail": "Платформа отримує комісію; власник активу чи виконавець отримує суму після комісій і витрат.",
         "sources": "Джерела: Schor & Attwood-Charles (2017); OECD (2026), digital intermediation platforms.",
     },
     {
-        "section": "03 · МАСШТАБ",
-        "title": "Окремі сегменти вже вимірюються; єдиного «розміру шерингу» немає",
+        "section": "03 · МАСШТАБ І ВИМІРЮВАННЯ",
+        "title": "Доступні показники описують сегменти, а не весь світовий шеринг",
         "kind": "metrics",
         "metrics": [
             ("854,1 млн", "гостьових ночей у ЄС у 2024 році через чотири онлайн-платформи бронювання"),
             ("491,5 млн", "ночей і досвідів заброньовано на Airbnb у 2024 році"),
-            ("$81,8 млрд", "Airbnb GBV у 2024 році; це вартість бронювань, не виручка"),
+            ("$81,8 млрд", "Airbnb GBV у 2024 році; виручка компанії становила $11,1 млрд"),
         ],
-        "note": "Показники мають різні визначення та охоплення — їх не можна складати або прирівнювати до ВВП.",
+        "note": "Eurostat рахує гостьові ночі; Airbnb — бронювання й вартість операцій. Це різні одиниці.",
+        "detail": "Без спільного визначення ці числа не можна скласти в одну «вартість шерингової економіки».",
         "sources": "Джерела: Eurostat, tour_ce_omn12 (2024); Airbnb, Form 10-K і FY2024 Shareholder Letter.",
     },
     {
         "section": "04 · РОЗПОДІЛ ЕФЕКТІВ",
-        "title": "Вигода користувача не гарантує вигоди працівнику чи місту",
+        "title": "Нижча ціна для клієнта може поєднуватися з новими суспільними витратами",
         "kind": "balance",
-        "left": ("МОЖЛИВОСТІ", ["нижчі витрати пошуку й координації", "додатковий дохід і доступ до ширшого попиту", "краще завантаження активів, якщо шеринг замінює купівлю"]),
-        "right": ("РИЗИКИ", ["нестабільний дохід і слабка переговорна позиція", "тиск на житло, трафік або традиційних постачальників", "екологічний ефект залежить від того, що саме заміщується"]),
-        "bottom": "Оцінювати потрібно повну вартість і розподіл: між споживачем, постачальником, платформою та громадою.",
+        "left": ("МОЖЛИВОСТІ", ["дешевший пошук і ширший вибір для клієнта", "дохід господаря від вільної місткості", "доступ до ресурсів без повної купівлі"]),
+        "right": ("РИЗИКИ", ["нестабільний дохід і залежність від правил платформи", "тиск короткострокової оренди на місцеве житло", "поїздки та знос можуть знівелювати екологічну користь"]),
+        "bottom": "Результат залежить від того, що платформа замінила: купівлю активу, готель, транспорт чи іншу роботу.",
+        "detail": "Порівнюємо повну вартість: комісії, страхування, обслуговування, час працівника й зовнішні ефекти.",
         "sources": "Джерела: Schor & Attwood-Charles (2017); OECD, VAT/GST policy and administration (2021).",
     },
     {
         "section": "05 · ПРАВИЛА ЄС",
-        "title": "Правова кваліфікація залежить від ролі платформи в послузі",
+        "title": "Суд ЄС визначає роль платформи за фактичною функцією, не назвою",
         "kind": "cases",
         "cases": [
-            ("UBER · C-434/15 · 2017", "Суд ЄС: посередництво було невіддільно пов’язане з транспортом."),
-            ("AIRBNB · C-390/18 · 2019", "Суд ЄС: відповідна послуга посередництва — послуга інформаційного суспільства."),
+            ("UBER · C-434/15 · 2017", "Посередництво в цій моделі було невіддільно пов’язане з транспортом."),
+            ("AIRBNB · C-390/18 · 2019", "Посередництво між господарями й гостями — послуга інформаційного суспільства."),
         ],
-        "directive": "Директива ЄС 2024/2831: статус зайнятості, алгоритмічне управління й гарантії для платформної праці. Строк транспозиції державами-членами — 2 грудня 2026 року.",
+        "directive": "Директива ЄС 2024/2831 встановлює правила визначення статусу зайнятості й прозорості алгоритмічного управління. Строк транспозиції — 2 грудня 2026 року.",
+        "detail": "Аналізуємо контроль платформи над ціною, умовами, доступом до клієнта й виконанням послуги.",
         "sources": "Джерела: Суд ЄС, C-434/15 та C-390/18; Директива (ЄС) 2024/2831, EUR-Lex.",
     },
     {
         "section": "06 · УКРАЇНА",
-        "title": "Українські дослідження описують сегменти, але не дають повної оцінки ринку",
+        "title": "В Україні видно окремі сегменти, але національного виміру ринку бракує",
         "kind": "ukraine",
         "segments": ["каршеринг і мобільність", "короткострокове житло", "коворкінги та спільні простори"],
         "evidence": "Стаття 2024 року аналізує можливості моделей шерингу в Україні. Опитування 2025 року охопило 292 представників покоління Z — це не репрезентативна вибірка всього населення.",
-        "policy": "Пріоритети: ясна податкова звітність · правила праці й оскарження рішень · агреговані дані для міської політики · захист приватності.",
+        "policy": "Війна, міграція й регіональна безпека змінюють попит; зіставних даних про їхній вплив на шеринг бракує.",
+        "detail": "Сегменти можна назвати, але обсяг і загальнонаціональну динаміку ще треба вимірювати.",
         "sources": "Джерела: Business Inform (2024), №12, с. 62–75; Sustainability (2025), 17(10), 4456; Дослідницька служба ВРУ (2024).",
     },
     {
-        "section": "07 · ВИСНОВОК",
-        "title": "Шеринг створює цінність, коли правила відповідають реальній моделі",
+        "section": "07 · ПРИКЛАДИ БІЗНЕС-МОДЕЛЕЙ",
+        "title": "Airbnb і Uber показують, чому платформу треба оцінювати за її роллю",
+        "kind": "compare",
+        "cases": [
+            ("AIRBNB · ДОСТУП ДО ЖИТЛА", "Господар пропонує наявний простір; платформа зводить його з гостем і проводить бронювання."),
+            ("UBER · ОРГАНІЗАЦІЯ ПОЇЗДКИ", "Водій виконує поїздку на замовлення; платформа координує попит, маршрут і оплату."),
+        ],
+        "detail": "Перша модель використовує місткість житла; друга передусім організує транспортну послугу й працю водія.",
+        "sources": "Джерела: Суд ЄС, C-434/15 (2017) і C-390/18 (2019); Airbnb Form 10-K (2024).",
+    },
+    {
+        "section": "08 · ЩО ПОТРІБНО ДЛЯ РОЗВИТКУ",
+        "title": "Політика має розділити завдання держави, міста й платформи",
+        "kind": "policy",
+        "points": [
+            ("НАЦІОНАЛЬНІ ПРАВИЛА", "Податки, трудовий статус, захист споживачів і персональних даних."),
+            ("МІСЦЕВІ РІШЕННЯ", "Туристичне навантаження, житло, паркування й міська мобільність."),
+            ("ВІДПОВІДАЛЬНІСТЬ ПЛАТФОРМ", "Пояснювані правила, оскарження блокування, коректні агреговані дані."),
+            ("ВИМІРЮВАННЯ", "Порівнювати доходи, витрати й зовнішні ефекти за сегментами."),
+        ],
+        "detail": "Вимоги до даних мають бути пропорційними й захищати приватність користувачів.",
+        "sources": "Джерела: OECD (2021; 2026); Дослідницька служба ВРУ (2024); Директива (ЄС) 2024/2831.",
+    },
+    {
+        "section": "09 · ВИСНОВОК",
+        "title": "Шеринг корисний, коли підвищує використання активів і не приховує витрат",
         "kind": "close",
         "points": [
-            "Відокремлювати оренду активу від платформної праці.",
-            "Вимірювати бронювання, виручку, дохід постачальника й додану вартість окремо.",
-            "Перевіряти вплив на умови праці, житло, транспорт і довкілля.",
-            "Для України — розвивати прозорі правила й статистику за сегментами.",
+            "Розрізняти спільний доступ до активу й організацію праці через платформу.",
+            "Не змішувати оборот бронювань, дохід платформи й дохід постачальника.",
+            "Перевіряти, який традиційний варіант споживання замінила платформа.",
+            "В Україні потрібні прозорі правила й зіставні дані за сегментами.",
         ],
         "sources": "Повна бібліографія та межі даних: ІНДЗ «Шерінгова економіка як глобальний феномен», папка цього завдання.",
     },
@@ -231,6 +262,8 @@ def make_slide(i, data):
             s.text(x, y + 0.82, 3.55, 1.55, body, 19, TEXT, leading=1.13)
         s.rect(0.7, 5.35, 11.95, 0.82, SURFACE)
         s.text(0.95, 5.55, 11.5, 0.45, data["takeaway"], 19, TEXT, True)
+        if data.get("detail"):
+            s.text(0.8, 6.27, 11.7, 0.52, data["detail"], 13, MUTED)
     elif kind == "flow":
         xs = [0.8, 4.9, 9.0]
         for j, (x, label) in enumerate(zip(xs, data["steps"])):
@@ -243,6 +276,8 @@ def make_slide(i, data):
             x = 0.82 + j * 6.15
             s.text(x, 4.2, 5.5, 0.38, head, 13, GOLD, True)
             s.text(x, 4.72, 5.45, 1.0, body, 18, TEXT)
+        if data.get("detail"):
+            s.text(0.82, 6.08, 11.5, 0.5, data["detail"], 13, MUTED)
     elif kind == "metrics":
         for j, (metric, label) in enumerate(data["metrics"]):
             x = 0.8 + j * 4.16
@@ -250,6 +285,8 @@ def make_slide(i, data):
             s.line(x, 2.95, 3.65, RULE, 0.025)
             s.text(x, 3.2, 3.5, 1.32, label, 17, TEXT, leading=1.1)
         s.text(0.8, 5.3, 11.7, 0.75, data["note"], 15, MUTED)
+        if data.get("detail"):
+            s.text(0.8, 6.15, 11.7, 0.48, data["detail"], 13, TEXT)
     elif kind == "balance":
         for j, (head, points) in enumerate((data["left"], data["right"])):
             x = 0.82 + j * 6.1
@@ -260,6 +297,8 @@ def make_slide(i, data):
                 s.rect(x, y + 0.05, 0.12, 0.12, GOLD)
                 s.text(x + 0.3, y, 5.15, 0.6, point, 16, TEXT)
         s.text(0.82, 5.65, 11.5, 0.58, data["bottom"], 14, MUTED, True)
+        if data.get("detail"):
+            s.text(0.82, 6.28, 11.5, 0.42, data["detail"], 12, TEXT)
     elif kind == "cases":
         for j, (head, body) in enumerate(data["cases"]):
             x = 0.8 + j * 6.14
@@ -268,6 +307,8 @@ def make_slide(i, data):
             s.text(x, 2.9, 5.4, 1.12, body, 19, TEXT)
         s.rect(0.8, 4.78, 11.7, 1.2, SURFACE)
         s.text(1.05, 4.97, 11.2, 0.86, data["directive"], 14, TEXT, leading=1.1)
+        if data.get("detail"):
+            s.text(0.82, 6.15, 11.55, 0.48, data["detail"], 13, MUTED)
     elif kind == "ukraine":
         s.text(0.82, 2.0, 5.35, 0.34, "НАЙЧАСТІШІ СЕГМЕНТИ В ДОСЛІДЖЕННЯХ", 12.5, GOLD, True)
         for j, seg in enumerate(data["segments"]):
@@ -278,13 +319,33 @@ def make_slide(i, data):
         s.text(6.6, 2.48, 5.35, 1.4, data["evidence"], 16, TEXT, leading=1.1)
         s.line(0.82, 4.5, 11.5, RULE, 0.025)
         s.text(0.82, 4.85, 11.45, 0.95, data["policy"], 16, MUTED, leading=1.1)
+        if data.get("detail"):
+            s.text(0.82, 6.05, 11.45, 0.45, data["detail"], 12, TEXT)
+    elif kind == "compare":
+        for j, (head, body) in enumerate(data["cases"]):
+            x = 0.82 + j * 6.08
+            s.text(x, 2.08, 5.5, 0.5, head, 14, GOLD, True)
+            s.line(x, 2.65, 5.5, RULE, 0.025)
+            s.text(x, 2.95, 5.4, 1.5, body, 18, TEXT, leading=1.1)
+        s.rect(0.82, 4.9, 11.5, 0.92, SURFACE)
+        s.text(1.08, 5.08, 11.0, 0.62, data["detail"], 16, TEXT, True)
+    elif kind == "policy":
+        for j, (head, body) in enumerate(data["points"]):
+            col = j % 2
+            row = j // 2
+            x = 0.82 + col * 6.05
+            y = 2.12 + row * 1.55
+            s.text(x, y, 5.45, 0.38, head, 12.5, GOLD, True)
+            s.line(x, y + 0.48, 5.35, RULE, 0.025)
+            s.text(x, y + 0.68, 5.25, 0.72, body, 16, TEXT, leading=1.08)
+        s.text(0.82, 5.88, 11.5, 0.6, data["detail"], 14, MUTED)
     elif kind == "close":
         for j, point in enumerate(data["points"]):
-            y = 2.05 + j * 0.83
+            y = 2.0 + j * 0.82
             s.text(0.82, y, 0.5, 0.45, f"0{j+1}", 14, GOLD, True)
             s.text(1.48, y, 10.5, 0.58, point, 18, TEXT)
-        s.line(0.82, 5.85, 1.0, GOLD, 0.035)
-        s.text(2.0, 5.68, 9.9, 0.5, "Дякую за увагу", 19, MUTED)
+        s.line(0.82, 5.8, 1.0, GOLD, 0.035)
+        s.text(2.0, 5.63, 9.9, 0.5, "Дякую за увагу", 19, MUTED)
     return s.xml()
 
 
@@ -296,6 +357,57 @@ def rels(items):
     root = ET.Element(f"{{{REL}}}Relationships")
     for rid, target, typ in items:
         ET.SubElement(root, f"{{{REL}}}Relationship", {"Id": rid, "Target": target, "Type": typ})
+    return xml_bytes(root)
+
+
+def load_script_notes():
+    script_path = Path(__file__).resolve().parents[1] / "2026-12-04_Текст_виступу_до_презентації.md"
+    notes = {}
+    current = None
+    body = []
+    for line in script_path.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^## Слайд (\d+) — ", line)
+        if match:
+            if current is not None:
+                notes[current] = "\n".join(body).strip()
+            current = int(match.group(1))
+            body = []
+        elif line.startswith("## "):
+            if current is not None:
+                notes[current] = "\n".join(body).strip()
+            current = None
+            body = []
+        elif current is not None and not line.startswith("## "):
+            if line.strip():
+                body.append(line.strip())
+    if current is not None:
+        notes[current] = "\n".join(body).strip()
+    if set(notes) != set(range(1, len(slides) + 1)):
+        raise ValueError(f"Expected speaker script for {len(slides)} slides, got {sorted(notes)}")
+    return notes
+
+
+def update_notes_xml(xml, text, page_number):
+    root = ET.fromstring(xml)
+    for shape in root.iter(f"{{{P}}}sp"):
+        ph = shape.find(f"{{{P}}}nvSpPr/{{{P}}}nvPr/{{{P}}}ph")
+        if ph is None:
+            continue
+        tx = shape.find(f"{{{P}}}txBody")
+        if tx is None:
+            continue
+        if ph.get("type") == "body":
+            for child in list(tx):
+                if child.tag == f"{{{A}}}p":
+                    tx.remove(child)
+            para = q(f"{{{A}}}p", tx)
+            run = q(f"{{{A}}}r", para)
+            q(f"{{{A}}}rPr", run, {"lang": "uk-UA", "sz": "1400"})
+            q(f"{{{A}}}t", run).text = text
+            q(f"{{{A}}}endParaRPr", para, {"lang": "uk-UA"})
+        elif ph.get("type") == "sldNum":
+            for t in shape.iter(f"{{{A}}}t"):
+                t.text = str(page_number)
     return xml_bytes(root)
 
 
@@ -400,14 +512,47 @@ def build(out_path):
     template = Path(__file__).resolve().parents[2] / "DONE_2026-11-05_Міжнародна_економіка_завдання2" / "Завд2_Альтернативні_інвестиції.pptx"
     with ZipFile(template, "r") as source:
         parts = {name: source.read(name) for name in source.namelist() if not name.endswith("/")}
+    notes = load_script_notes()
+    content_types = ET.fromstring(parts["[Content_Types].xml"])
+    for i in range(9, len(slides) + 1):
+        ET.SubElement(content_types, f"{{{CT}}}Override", {"PartName": f"/ppt/slides/slide{i}.xml", "ContentType": "application/vnd.openxmlformats-officedocument.presentationml.slide+xml"})
+        ET.SubElement(content_types, f"{{{CT}}}Override", {"PartName": f"/ppt/notesSlides/notesSlide{i}.xml", "ContentType": "application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"})
+    parts["[Content_Types].xml"] = xml_bytes(content_types)
+
+    pres = ET.fromstring(parts["ppt/presentation.xml"])
+    slide_list = pres.find(f"{{{P}}}sldIdLst")
+    presentation_rels = ET.fromstring(parts["ppt/_rels/presentation.xml.rels"])
+    existing_rel_ids = {rel.get("Id") for rel in presentation_rels}
+    rel_index = max([int(re.search(r"\d+$", rid).group()) for rid in existing_rel_ids if re.search(r"\d+$", rid)] or [0]) + 1
+    slide_id = max([int(node.get("id")) for node in slide_list] or [255]) + 1
     for i in range(1, len(slides) + 1):
         parts[f"ppt/slides/slide{i}.xml"] = files[f"ppt/slides/slide{i}.xml"]
-        parts[f"ppt/slides/_rels/slide{i}.xml.rels"] = rels([("rId1", "../slideLayouts/slideLayout1.xml", f"{R}/slideLayout")])
-    pres = ET.fromstring(parts["ppt/presentation.xml"])
+        parts[f"ppt/slides/_rels/slide{i}.xml.rels"] = rels([
+            ("rId1", "../slideLayouts/slideLayout1.xml", f"{R}/slideLayout"),
+            ("rId2", f"../notesSlides/notesSlide{i}.xml", f"{R}/notesSlide"),
+        ])
+        note_template = parts.get(f"ppt/notesSlides/notesSlide{i}.xml", parts["ppt/notesSlides/notesSlide1.xml"])
+        parts[f"ppt/notesSlides/notesSlide{i}.xml"] = update_notes_xml(note_template, notes[i], i)
+        parts[f"ppt/notesSlides/_rels/notesSlide{i}.xml.rels"] = rels([
+            ("rId1", "../notesMasters/notesMaster1.xml", f"{R}/notesMaster"),
+            ("rId2", f"../slides/slide{i}.xml", f"{R}/slide"),
+        ])
+        if i > 8:
+            rid = f"rId{rel_index}"
+            rel_index += 1
+            ET.SubElement(presentation_rels, f"{{{REL}}}Relationship", {"Id": rid, "Type": f"{R}/slide", "Target": f"slides/slide{i}.xml"})
+            q(f"{{{P}}}sldId", slide_list, {"id": str(slide_id), f"{{{R}}}id": rid})
+            slide_id += 1
+    parts["ppt/_rels/presentation.xml.rels"] = xml_bytes(presentation_rels)
     size = pres.find(f"{{{P}}}sldSz")
     size.set("cx", str(int(W)))
     size.set("cy", str(int(H)))
     parts["ppt/presentation.xml"] = xml_bytes(pres)
+    app = ET.fromstring(parts["docProps/app.xml"])
+    for node in app.iter():
+        if node.tag.endswith("}Slides"):
+            node.text = str(len(slides))
+    parts["docProps/app.xml"] = xml_bytes(app)
     core = ET.fromstring(parts["docProps/core.xml"])
     for node in core:
         if node.tag.endswith("}title"):
