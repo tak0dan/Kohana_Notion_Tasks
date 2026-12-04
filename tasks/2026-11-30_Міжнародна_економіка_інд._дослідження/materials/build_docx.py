@@ -88,8 +88,11 @@ def paragraph(parent, text="", *, style=None, size=28, color=TEXT, bold=False,
 
 
 def make_title_page(body, title, detail_lines):
+    paragraph(body, "МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ", size=22, color=TEXT, bold=True, align="center", before=250, after=100, line=280)
+    paragraph(body, "ХАРКІВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ ІМЕНІ В. Н. КАРАЗІНА", size=22, color=TEXT, bold=True, align="center", after=100, line=280)
+    paragraph(body, "Економічний факультет · кафедра міжнародної економіки та світового господарства", size=20, color=MUTED, align="center", after=900, line=280)
     paragraph(body, "МІЖНАРОДНА ЕКОНОМІКА", size=24, color=GOLD, bold=True,
-              align="center", before=1300, after=900, line=300)
+              align="center", before=400, after=500, line=300)
     paragraph(body, "ІНДИВІДУАЛЬНЕ ДОСЛІДЖЕННЯ", size=34, color=MUTED,
               bold=True, align="center", after=500, line=320)
     title_parts = title.split(" як ", 1)
@@ -102,8 +105,6 @@ def make_title_page(body, title, detail_lines):
         paragraph(body, "", after=1400)
     for line in detail_lines:
         paragraph(body, line, size=24, color=MUTED, align="center", after=140, line=300)
-    paragraph(body, "2026", size=24, color=GOLD, bold=True,
-              align="center", before=1000, after=100, line=300)
     paragraph(body, page_break=True, after=0)
 
 
@@ -143,17 +144,25 @@ def source_blocks(path):
 def build(source, output):
     lines = source_blocks(source)
     title_match = next((line[2:].strip() for line in lines if line.startswith("# ")), "Шерінгова економіка як глобальний феномен")
-    details = ["Дисципліна: Міжнародна економіка", "Виконала: Євтухова Єлизавета", "Група: ____________________", "Викладач: к.е.н., доц. Шуба М.В."]
+    details = ["Виконала: студентка 3 курсу, групи ЕМ-31", "Перший (бакалаврський) рівень · денна форма", "Спеціальність 051 Економіка", "Освітня програма «Економічна кібернетика»", "Євтухова Єлизавета", "Викладач: к.е.н., доц. Шуба М. В.", "Харків"]
 
     doc = ET.Element(f"{{{W}}}document")
     body = el(doc, "body")
     make_title_page(body, title_match.split("«")[-1].rstrip("»"), details)
+    paragraph(body, "ЗМІСТ", size=32, color=GOLD, bold=True, align="center", before=100, after=300, line=360)
+    toc = [
+        ("Вступ", "3"), ("Розділ 1. Теоретичні засади", "4"),
+        ("Розділ 2. Сучасний стан і тенденції", "8"),
+        ("Розділ 3. Український контекст і перспективи", "15"),
+        ("Висновки", "18"), ("Список використаних джерел", "19"),
+    ]
+    for label, page in toc:
+        paragraph(body, f"{label} ........................................................ {page}", size=24, color=TEXT, after=190, line=320)
+    paragraph(body, page_break=True, after=0)
 
     i = 0
     while i < len(lines):
-        line = lines[i].strip().replace("[група]", "____________________")
-        line = re.sub(r"^(## Список використаних джерел)\s*\(.*\)$", r"\1", line)
-        line = line.replace(" (бібліографічні дані з вторинних джерел; перевірити)", "")
+        line = lines[i].strip()
         # The metadata is already on the cover page; don't repeat it before the introduction.
         if line.startswith("**Дисципліна:**"):
             i += 1
@@ -185,12 +194,12 @@ def build(source, output):
             i += 1
             continue
         if re.match(r"^\d+\.\s+", line):
-            p = paragraph(body, line, size=28, color=TEXT, after=100, line=420)
+            p = paragraph(body, line, size=28, color=TEXT, after=100, line=360)
             ppr = p.find(f"{{{W}}}pPr")
             el(ppr, "ind", {f"{{{W}}}left": "420", f"{{{W}}}hanging": "360"})
             i += 1
             continue
-        paragraph(body, line, size=28, color=TEXT, after=100, line=420, first_indent=420)
+        paragraph(body, line, size=28, color=TEXT, after=100, line=360, first_indent=420)
         i += 1
 
     sect = el(body, "sectPr")
