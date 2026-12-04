@@ -2,7 +2,7 @@
 
 ## Target
 
-Cover all supplied Sessions 1–8 materials in one day: ten PDFs (about 260 pages) plus the combined slide deck. Because that is too much for slow line-by-line reading, make one brisk pass through every PDF, then spend the remaining time retrieving and applying the central ideas. The full review and distinctions are in [the review and key points](2026-12-04_HRM_review_and_key_points.md).
+Cover all supplied Sessions 1–8 materials in one day: ten PDFs (about 260 pages) plus the combined slide deck. Because that is too much for slow line-by-line reading, make one brisk pass through every PDF, then spend the remaining time retrieving and applying the central ideas. Use the [exam study material](2026-12-04_HRM_exam_study_material.md) to understand and apply concepts, and the [short review](2026-12-04_HRM_review_and_key_points.md) as a checklist.
 
 For each block, use this loop: **scan headings and figures → read definitions and explanations → close the PDF → recall the main idea and one example → check gaps**. Write compact notes from memory; do not copy paragraphs.
 
