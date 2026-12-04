@@ -1,20 +1,20 @@
-# Notion snapshot, 2026-11-16 (full table, 30 tasks)
+# Notion snapshot, 2026-12-04 (full table, 30 tasks)
 
-Read in Zen from the public "Suivi des tâches" view ("Toutes les tâches"). Dates are MM/DD/2026. Columns: status (Etat), priority, due date, effort level (Niveau d'effort), attachment. The text inside each task's page is in the next section.
+Read in Zen from the shared "Suivi des tâches" view ("Toutes les tâches") on 2026-12-04. Dates are MM/DD/2026. Columns: status (Etat), priority, due date, effort level (Niveau d'effort), attachment. The text inside each task's page is in the next section; those descriptions were last checked on 2026-11-16.
 
 | Task | Status | Priority | Due | Effort | Attachment |
 |---|---|---|---|---|---|
 | Project Management resources and risk | Done | Urgent | 11/06 | Moyenne | Google Docs link |
-| Project Management final | In progress | Urgent | 11/17 | Moyenne | Google Docs link |
-| Project Management presentation | Not started | 2nd priority | 11/17 | Moyenne | - |
+| Project Management final | Done | Urgent | 11/17 | Moyenne | Google Docs link |
+| Project Management presentation | Done | 2nd priority | 11/17 | Moyenne | - |
 | HRM project | Done | Urgent | 11/12 | Élevé | Google Docs link |
 | Geopolitics readings | Done | Urgent | 11/09 | Élevé | - |
 | German oral | Done | Urgent | 11/10 | Faible | Google Docs link |
-| Research methodology 2 | In progress | 2nd priority | 11/18 | Moyenne | Google Docs link |
-| Econometrics midterm2 | Not started | Can wait | 11/24 | - | BSc2 chap2 (PDF) |
+| Research methodology 2 | Done | 2nd priority | 11/18 | Moyenne | Google Docs link |
+| Econometrics midterm2 | Done | Can wait | 11/24 | - | BSc2 chap2 (PDF) |
 | Міжнародна економіка завдання2 | Done | Urgent | 11/05 | Moyenne | - |
 | Міжнародна економіка інд. дослідження | Not started | 2nd priority | 11/30 | Élevé | Google Docs link |
-| Міжнародна економіка ргр | Not started | Can wait | 12/13 | Élevé | Google Docs link |
+| Міжнародна економіка ргр | In progress | Can wait | 12/13 | Élevé | Google Docs link |
 | Міжнародна економіка завдання3 | Not started | Can wait | 11/10 | - | - |
 | англійська презентація | Not started | Can wait | none | Faible | - |
 | Маркетинг тема 1 | In progress | Urgent | 09/30 | Moyenne | - |
@@ -26,16 +26,16 @@ Read in Zen from the public "Suivi des tâches" view ("Toutes les tâches"). Dat
 | Євроінтеграція - Освітня система | Not started | 2nd priority | 10/27 | Moyenne | - |
 | Євроінтеграція - Медична сфера | Not started | 2nd priority | 11/10 | Moyenne | - |
 | Євроінтеграція - Культурні особливості | Not started | 2nd priority | 11/24 | Moyenne | - |
-| Еразмус непрядкіна 1 | Not started | 2nd priority | 11/17 | Faible | - |
+| Еразмус непрядкіна 1 | Done | 2nd priority | 11/17 | Faible | - |
 | Еразмус непрядкіна 2 | Done | - | 11/17 | Faible | - |
-| Еразмус непрядкіна 3 | Not started | 2nd priority | 11/17 | Faible | - |
-| Еразмус непрядкіна 4 | Not started | 2nd priority | 11/17 | Faible | - |
-| Еразмус непрядкіна 5 | Not started | Can wait | 11/17 | Faible | - |
-| Еразмус непрядкіна 6 | Not started | Can wait | 11/17 | Faible | - |
-| Валютна політика дз | Not started | Urgent | 11/08 | Faible | Google Docs link |
-| Облік і аудит реферат | Not started | 2nd priority | 11/14 | Élevé | Вимоги до реферату (file) |
+| Еразмус непрядкіна 3 | Done | 2nd priority | 11/17 | Faible | - |
+| Еразмус непрядкіна 4 | Done | 2nd priority | 11/17 | Faible | - |
+| Еразмус непрядкіна 5 | Done | Can wait | 11/17 | Faible | - |
+| Еразмус непрядкіна 6 | Done | Can wait | 11/17 | Faible | - |
+| Валютна політика дз | Done | Urgent | 11/08 | Faible | Google Docs link |
+| Облік і аудит реферат | In progress | 2nd priority | 11/14 | Élevé | Вимоги до реферату (file) |
 
-Differences from the repo's folder marks: in Notion, Erasmus 1, Erasmus 3 and Валютна політика дз are still "Not started" although their folders are marked `DONE_`; Notion also shows Done for PM resources and risk, HRM project, Geopolitics readings, German oral, МЕ завдання2 and Erasmus 2, which are not all `DONE_` in the repo yet.
+Notion's status is the task/workflow status; a local `DONE_` folder only records that a deliverable exists and may not mean the task was submitted. As of this snapshot, Notion shows Done for Project Management (all three), HRM, Geopolitics, German oral, Research methodology 2, Econometrics midterm2, МЕ завдання2, Erasmus 1–6, and Валютна політика дз. It shows In progress for the МЕ individual research, МЕ РГР, Marketing themes 1–3, and Accounting and Audit; the other tasks remain Not started.
 
 ---
 
