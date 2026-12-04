@@ -4,6 +4,8 @@
 
 Cover all five lecture decks (Sessions 1–7) and the assigned 69-page Chapter 10 reading in one day. The output should be a compact set of notes and a self-test, not a second set of copied slides. Use the lecture decks as the syllabus; use Chapter 10 to deepen interview design, conduct, quality, and modes.
 
+For explanations of concepts and examples of exam application, use the [exam study material](2026-12-04_Research_Methods_exam_study_material.md) alongside this schedule.
+
 ## Before starting
 
 Keep the PDFs in this folder. Use a timer and one page for a **research workflow map**. For each block, close the PDF for the final 10 minutes and write or say what you remember. Mark gaps, then reopen only to correct them.

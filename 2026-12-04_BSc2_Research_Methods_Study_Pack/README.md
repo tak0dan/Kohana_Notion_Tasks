@@ -2,6 +2,7 @@
 
 This folder contains the downloaded course material and a one-day study plan.
 
+- [Exam study material: concepts, meanings and application](2026-12-04_Research_Methods_exam_study_material.md)
 - [One-day study strategy](2026-12-04_one_day_study_strategy.md)
 - Five lecture decks cover Sessions 1–7.
 - The 69-page Chapter 10 reading supplements the interview-design material.
