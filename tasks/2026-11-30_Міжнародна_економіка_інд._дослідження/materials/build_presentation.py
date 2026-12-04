@@ -14,6 +14,7 @@ W, H = 13.333333 * EMU, 7.5 * EMU
 ET.register_namespace("a", A)
 ET.register_namespace("p", P)
 ET.register_namespace("r", R)
+ET.register_namespace("", CT)
 
 BASE = "191724"
 TEXT = "E0DEF4"
