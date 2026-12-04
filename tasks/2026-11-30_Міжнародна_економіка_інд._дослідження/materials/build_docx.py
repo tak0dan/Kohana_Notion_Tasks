@@ -13,8 +13,9 @@ ET.register_namespace("w", W)
 ET.register_namespace("r", R)
 ET.register_namespace("", CT)
 
-BASE, TEXT, MUTED, RULE = "191724", "E0DEF4", "908CAA", "403D52"
-GOLD, SURFACE, LINK = "F6C177", "26233A", "9CCFD8"
+BASE, TEXT, MUTED, RULE = "191724", "000000", "000000", "403D52"
+GOLD, SURFACE, LINK = "F6C177", "26233A", "000000"
+TABLE_TEXT = "E0DEF4"
 FONT = "Times New Roman"
 
 
@@ -55,7 +56,7 @@ def inline(parent, text, size=28, color=TEXT):
         if token.startswith("**"):
             text_run(parent, token[2:-2], size=size, color=color, bold=True)
         elif token.startswith("*"):
-            text_run(parent, token[1:-1], size=size, color=GOLD, italic=True)
+            text_run(parent, token[1:-1], size=size, color=color, italic=True)
         else:
             url = token[1:-1]
             text_run(parent, url, size=size - 2, color=LINK, italic=True)
@@ -91,15 +92,15 @@ def make_title_page(body, title, detail_lines):
     paragraph(body, "МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ", size=22, color=TEXT, bold=True, align="center", before=250, after=100, line=280)
     paragraph(body, "ХАРКІВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ ІМЕНІ В. Н. КАРАЗІНА", size=22, color=TEXT, bold=True, align="center", after=100, line=280)
     paragraph(body, "Економічний факультет · кафедра міжнародної економіки та світового господарства", size=20, color=MUTED, align="center", after=900, line=280)
-    paragraph(body, "МІЖНАРОДНА ЕКОНОМІКА", size=24, color=GOLD, bold=True,
+    paragraph(body, "МІЖНАРОДНА ЕКОНОМІКА", size=24, color=TEXT, bold=True,
               align="center", before=400, after=500, line=300)
-    paragraph(body, "ІНДИВІДУАЛЬНЕ ДОСЛІДЖЕННЯ", size=34, color=MUTED,
+    paragraph(body, "ІНДИВІДУАЛЬНЕ ДОСЛІДЖЕННЯ", size=34, color=TEXT,
               bold=True, align="center", after=500, line=320)
     title_parts = title.split(" як ", 1)
     paragraph(body, title_parts[0], size=38, color=TEXT, bold=True,
               align="center", before=250, after=180, line=440)
     if len(title_parts) > 1:
-        paragraph(body, "як " + title_parts[1], size=28, color=GOLD,
+        paragraph(body, "як " + title_parts[1], size=28, color=TEXT,
                   align="center", after=1400, line=380)
     else:
         paragraph(body, "", after=1400)
@@ -129,7 +130,7 @@ def add_table(body, rows):
             p = el(tc, "p")
             pp = el(p, "pPr")
             el(pp, "spacing", {f"{{{W}}}before": "60", f"{{{W}}}after": "60", f"{{{W}}}line": "300", f"{{{W}}}lineRule": "auto"})
-            inline(p, value.strip(), size=22, color=BASE if idx == 0 else TEXT)
+            inline(p, value.strip(), size=22, color=BASE if idx == 0 else TABLE_TEXT)
     return tbl
 
 
@@ -149,7 +150,7 @@ def build(source, output):
     doc = ET.Element(f"{{{W}}}document")
     body = el(doc, "body")
     make_title_page(body, title_match.split("«")[-1].rstrip("»"), details)
-    paragraph(body, "ЗМІСТ", size=32, color=GOLD, bold=True, align="center", before=100, after=300, line=360)
+    paragraph(body, "ЗМІСТ", size=32, color=TEXT, bold=True, align="center", before=100, after=300, line=360)
     toc = [
         ("Вступ", "3"), ("Розділ 1. Теоретичні засади", "4"),
         ("Розділ 2. Сучасний стан і тенденції", "8"),
@@ -183,14 +184,14 @@ def build(source, output):
         if line.startswith("## "):
             heading = line[3:].strip()
             chapter = heading.startswith("Розділ ") or heading == "Висновки"
-            paragraph(body, heading, style="Heading1", size=32, color=GOLD,
+            paragraph(body, heading, style="Heading1", size=32, color=TEXT,
                       bold=True, before=440, after=220, line=360, keep=True,
                       page_break=chapter)
             i += 1
             continue
         if line.startswith("### "):
             paragraph(body, line[4:].strip(), style="Heading2", size=29,
-                      color=GOLD, bold=True, before=300, after=150, line=340, keep=True)
+                      color=TEXT, bold=True, before=300, after=150, line=340, keep=True)
             i += 1
             continue
         if re.match(r"^\d+\.\s+", line):
@@ -212,7 +213,7 @@ def build(source, output):
     el(normal, "name", {f"{{{W}}}val": "Normal"})
     np = el(normal, "pPr"); el(np, "spacing", {f"{{{W}}}after": "100", f"{{{W}}}line": "420", f"{{{W}}}lineRule": "auto"})
     nr = el(normal, "rPr"); el(nr, "rFonts", {f"{{{W}}}ascii": FONT, f"{{{W}}}hAnsi": FONT}); el(nr, "sz", {f"{{{W}}}val": "28"}); el(nr, "color", {f"{{{W}}}val": TEXT})
-    for sid, name, color, size in (("Heading1", "Heading 1", GOLD, "32"), ("Heading2", "Heading 2", GOLD, "29")):
+    for sid, name, color, size in (("Heading1", "Heading 1", TEXT, "32"), ("Heading2", "Heading 2", TEXT, "29")):
         st = el(styles, "style", {f"{{{W}}}type": "paragraph", f"{{{W}}}styleId": sid})
         el(st, "name", {f"{{{W}}}val": name}); el(st, "basedOn", {f"{{{W}}}val": "Normal"})
         pp = el(st, "pPr"); el(pp, "keepNext"); el(pp, "spacing", {f"{{{W}}}before": "300", f"{{{W}}}after": "150"})
@@ -220,10 +221,6 @@ def build(source, output):
     settings = ET.Element(f"{{{W}}}settings")
     el(settings, "displayBackgroundShape")
     el(settings, "defaultTabStop", {f"{{{W}}}val": "720"})
-    bg = el(doc, "background", {f"{{{W}}}color": BASE})
-    # Background belongs under document, before body in OOXML ordering.
-    doc.remove(bg)
-    doc.insert(0, bg)
 
     numbering = ET.Element(f"{{{W}}}numbering")
     font_table = ET.Element("{http://schemas.openxmlformats.org/wordprocessingml/2006/main}fontTable")
@@ -268,8 +265,9 @@ def build(source, output):
         package = {name: original.read(name) for name in original.namelist()}
     package["word/document.xml"] = ET.tostring(doc, encoding="utf-8", xml_declaration=True)
     settings_root = ET.fromstring(package["word/settings.xml"])
-    if settings_root.find(f"{{{W}}}displayBackgroundShape") is None:
-        settings_root.insert(0, ET.Element(f"{{{W}}}displayBackgroundShape"))
+    for node in list(settings_root):
+        if node.tag == f"{{{W}}}displayBackgroundShape":
+            settings_root.remove(node)
     package["word/settings.xml"] = ET.tostring(settings_root, encoding="utf-8", xml_declaration=True)
     core_root = ET.fromstring(package["docProps/core.xml"])
     for node in core_root:
@@ -284,5 +282,5 @@ def build(source, output):
 if __name__ == "__main__":
     task = Path(__file__).resolve().parents[1]
     output = task / "2026-12-04_ІНДЗ_Шерінгова_економіка.docx"
-    build(task / "ІНДЗ_Шерінгова_економіка_чернетка.md", output)
+    build(task / "2026-12-04_ІНДЗ_Шерінгова_економіка.md", output)
     print(output)
