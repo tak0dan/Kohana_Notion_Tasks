@@ -89,23 +89,31 @@ def paragraph(parent, text="", *, style=None, size=28, color=TEXT, bold=False,
 
 
 def make_title_page(body, title, detail_lines):
-    paragraph(body, "МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ", size=22, color=TEXT, bold=True, align="center", before=250, after=100, line=280)
-    paragraph(body, "ХАРКІВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ ІМЕНІ В. Н. КАРАЗІНА", size=22, color=TEXT, bold=True, align="center", after=100, line=280)
-    paragraph(body, "Економічний факультет · кафедра міжнародної економіки та світового господарства", size=20, color=MUTED, align="center", after=900, line=280)
-    paragraph(body, "МІЖНАРОДНА ЕКОНОМІКА", size=24, color=TEXT, bold=True,
-              align="center", before=400, after=500, line=300)
-    paragraph(body, "ІНДИВІДУАЛЬНЕ ДОСЛІДЖЕННЯ", size=34, color=TEXT,
-              bold=True, align="center", after=500, line=320)
-    title_parts = title.split(" як ", 1)
-    paragraph(body, title_parts[0], size=38, color=TEXT, bold=True,
-              align="center", before=250, after=180, line=440)
-    if len(title_parts) > 1:
-        paragraph(body, "як " + title_parts[1], size=28, color=TEXT,
-                  align="center", after=1400, line=380)
-    else:
-        paragraph(body, "", after=1400)
+    # Match the supplied university title-page sample: centered institution and
+    # assignment title, a left-aligned student/instructor block, monochrome.
+    paragraph(body, "Міністерство освіти і науки України", size=28, color=TEXT,
+              align="center", before=100, after=40, line=300)
+    paragraph(body, "Харківський національний університет імені В.Н. Каразіна",
+              size=28, color=TEXT, align="center", after=0, line=300)
+    paragraph(body, "", after=420)
+    paragraph(body, "Економічний факультет", size=28, color=TEXT,
+              align="center", after=30, line=300)
+    paragraph(body, "Кафедра міжнародної економіки та світового господарства",
+              size=28, color=TEXT, align="center", after=0, line=300)
+    paragraph(body, "", after=1250)
+    paragraph(body, "ІНДИВІДУАЛЬНЕ ДОСЛІДЖЕННЯ", size=32, color=TEXT,
+              bold=True, align="center", after=0, line=340)
+    paragraph(body, "з дисципліни «Міжнародна економіка»", size=32, color=TEXT,
+              align="center", after=0, line=340)
+    paragraph(body, "", after=420)
+    paragraph(body, f"на тему: «{title}»", size=36, color=TEXT,
+              bold=True, align="center", after=1450, line=380)
     for line in detail_lines:
-        paragraph(body, line, size=24, color=MUTED, align="center", after=140, line=300)
+        paragraph(body, line, size=28, color=TEXT, align="left", after=0, line=310)
+        if line == "Євтухова Єлизавета Володимирівна":
+            paragraph(body, "", after=260)
+    paragraph(body, "", after=650)
+    paragraph(body, "Харків 2026", size=28, color=TEXT, align="center", after=0, line=300)
     paragraph(body, page_break=True, after=0)
 
 
@@ -124,7 +132,8 @@ def add_table(body, rows):
         for value in row:
             tc = el(tr, "tc")
             tcpr = el(tc, "tcPr")
-            el(tcpr, "tcW", {f"{{{W}}}w": str(9360 // len(row)), f"{{{W}}}type": "dxa"})
+            widths = [1650, 1800, 1850, 2300, 1760] if len(row) == 5 else [9360 // len(row)] * len(row)
+            el(tcpr, "tcW", {f"{{{W}}}w": str(widths[len(tr.findall(f"{{{W}}}tc")) - 1]), f"{{{W}}}type": "dxa"})
             shade = GOLD if idx == 0 else SURFACE
             el(tcpr, "shd", {f"{{{W}}}fill": shade, f"{{{W}}}val": "clear"})
             p = el(tc, "p")
@@ -145,7 +154,17 @@ def source_blocks(path):
 def build(source, output):
     lines = source_blocks(source)
     title_match = next((line[2:].strip() for line in lines if line.startswith("# ")), "Шерінгова економіка як глобальний феномен")
-    details = ["Виконала: студентка 3 курсу, групи ЕМ-31", "Перший (бакалаврський) рівень · денна форма", "Спеціальність 051 Економіка", "Освітня програма «Економічна кібернетика»", "Євтухова Єлизавета", "Викладач: к.е.н., доц. Шуба М. В.", "Харків"]
+    details = [
+        "Виконала:",
+        "Студентка 3 курсу, групи ЕМ-31",
+        "першого (бакалаврського) рівня вищої освіти",
+        "денної форми здобуття освіти",
+        "спеціальності 051 Економіка",
+        "освітня програма «Міжнародна економіка»",
+        "Євтухова Єлизавета Володимирівна",
+        "Викладач:",
+        "к.е.н., доц. Шуба М.В.",
+    ]
 
     doc = ET.Element(f"{{{W}}}document")
     body = el(doc, "body")
@@ -153,22 +172,29 @@ def build(source, output):
     paragraph(body, "ЗМІСТ", size=32, color=TEXT, bold=True, align="center", before=100, after=300, line=360)
     toc = [
         ("Вступ", "3"), ("Розділ 1. Теоретичні засади", "4"),
-        ("Розділ 2. Сучасний стан і тенденції", "8"),
-        ("Розділ 3. Український контекст і перспективи", "15"),
-        ("Висновки", "19"), ("Список використаних джерел", "20"),
+        ("Розділ 2. Сучасний стан і тенденції", "9"),
+        ("Розділ 3. Український контекст і перспективи", "16"),
+        ("Висновки", "20"), ("Список використаних джерел", "21"),
     ]
     for label, page in toc:
         paragraph(body, f"{label} ........................................................ {page}", size=24, color=TEXT, after=190, line=320)
     paragraph(body, page_break=True, after=0)
 
     i = 0
+    in_content = False
     while i < len(lines):
         line = lines[i].strip()
-        # The metadata is already on the cover page; don't repeat it before the introduction.
-        if line.startswith("**Дисципліна:**"):
+        if not in_content:
+            if line == "## Вступ":
+                in_content = True
+            else:
+                i += 1
+                continue
+        if not line or line.startswith("# ") or line == "---":
             i += 1
             continue
-        if not line or line.startswith("# ") or line == "---":
+        if line.startswith("**Таблиця ") and line.endswith("**"):
+            paragraph(body, line, size=28, color=TEXT, align="center", before=100, after=100, line=360)
             i += 1
             continue
         if line.startswith("| "):
@@ -281,6 +307,6 @@ def build(source, output):
 
 if __name__ == "__main__":
     task = Path(__file__).resolve().parents[1]
-    output = task / "2026-12-04_ІНДЗ_Шерінгова_економіка.docx"
-    build(task / "2026-12-04_ІНДЗ_Шерінгова_економіка.md", output)
+    output = task / "DONE-DOC-2026-12-04_ІНДЗ_Шерінгова_економіка.docx"
+    build(task / "DONE-MD-2026-12-04_ІНДЗ_Шерінгова_економіка.md", output)
     print(output)
