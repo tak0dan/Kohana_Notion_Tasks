@@ -13,7 +13,7 @@ Read in Zen from the shared "Suivi des tâches" view ("Toutes les tâches") on 2
 | Research methodology 2 | Done | 2nd priority | 11/18 | Moyenne | Google Docs link |
 | Econometrics midterm2 | Done | Can wait | 11/24 | - | BSc2 chap2 (PDF) |
 | Міжнародна економіка завдання2 | Done | Urgent | 11/05 | Moyenne | - |
-| Міжнародна економіка інд. дослідження | Not started | 2nd priority | 11/30 | Élevé | Google Docs link |
+| Міжнародна економіка інд. дослідження | In progress | 2nd priority | 11/30 | Élevé | Google Docs link |
 | Міжнародна економіка ргр | In progress | Can wait | 12/13 | Élevé | Google Docs link |
 | Міжнародна економіка завдання3 | Not started | Can wait | 11/10 | - | - |
 | англійська презентація | Not started | Can wait | none | Faible | - |
@@ -115,7 +115,7 @@ Status: En cours = in progress, Pas commencé = not started. Dates are MM/DD/202
 | Research methodology 2 | Not started | 2nd | 11/18 |
 | Econometrics midterm2 | Not started | Can wait | 11/24 |
 | Євроінтеграція - Культурні особливості | Not started | 2nd | 11/24 |
-| Міжнародна економіка інд. дослідження | Not started | 2nd | 11/30 |
+| Міжнародна економіка інд. дослідження | In progress | 2nd | 11/30 |
 | Міжнародна економіка ргр | Not started | Can wait | 12/13 |
 | англійська презентація | Not started | Can wait | no date |
 
