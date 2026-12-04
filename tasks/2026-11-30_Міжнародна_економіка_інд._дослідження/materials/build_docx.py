@@ -13,9 +13,8 @@ ET.register_namespace("w", W)
 ET.register_namespace("r", R)
 ET.register_namespace("", CT)
 
-BASE, TEXT, MUTED, RULE = "191724", "000000", "000000", "403D52"
-GOLD, SURFACE, LINK = "F6C177", "26233A", "000000"
-TABLE_TEXT = "E0DEF4"
+BASE, TEXT, MUTED, RULE = "191724", "000000", "000000", "000000"
+LINK = "000000"
 FONT = "Times New Roman"
 
 
@@ -102,12 +101,12 @@ def make_title_page(body, title, detail_lines):
               size=28, color=TEXT, align="center", after=0, line=300)
     paragraph(body, "", after=1250)
     paragraph(body, "ІНДИВІДУАЛЬНЕ ДОСЛІДЖЕННЯ", size=32, color=TEXT,
-              bold=True, align="center", after=0, line=340)
+              align="center", after=0, line=340)
     paragraph(body, "з дисципліни «Міжнародна економіка»", size=32, color=TEXT,
               align="center", after=0, line=340)
     paragraph(body, "", after=420)
     paragraph(body, f"на тему: «{title}»", size=36, color=TEXT,
-              bold=True, align="center", after=1450, line=380)
+              align="center", after=1450, line=380)
     for line in detail_lines:
         paragraph(body, line, size=28, color=TEXT, align="left", after=0, line=310)
         if line == "Євтухова Єлизавета Володимирівна":
@@ -134,12 +133,10 @@ def add_table(body, rows):
             tcpr = el(tc, "tcPr")
             widths = [1650, 1800, 1850, 2300, 1760] if len(row) == 5 else [9360 // len(row)] * len(row)
             el(tcpr, "tcW", {f"{{{W}}}w": str(widths[len(tr.findall(f"{{{W}}}tc")) - 1]), f"{{{W}}}type": "dxa"})
-            shade = GOLD if idx == 0 else SURFACE
-            el(tcpr, "shd", {f"{{{W}}}fill": shade, f"{{{W}}}val": "clear"})
             p = el(tc, "p")
             pp = el(p, "pPr")
             el(pp, "spacing", {f"{{{W}}}before": "60", f"{{{W}}}after": "60", f"{{{W}}}line": "300", f"{{{W}}}lineRule": "auto"})
-            inline(p, value.strip(), size=22, color=BASE if idx == 0 else TABLE_TEXT)
+            inline(p, value.strip(), size=22, color=TEXT)
     return tbl
 
 
