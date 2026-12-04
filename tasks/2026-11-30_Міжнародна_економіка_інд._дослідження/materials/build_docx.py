@@ -154,6 +154,10 @@ def build(source, output):
         line = lines[i].strip().replace("[група]", "____________________")
         line = re.sub(r"^(## Список використаних джерел)\s*\(.*\)$", r"\1", line)
         line = line.replace(" (бібліографічні дані з вторинних джерел; перевірити)", "")
+        # The metadata is already on the cover page; don't repeat it before the introduction.
+        if line.startswith("**Дисципліна:**"):
+            i += 1
+            continue
         if not line or line.startswith("# ") or line == "---":
             i += 1
             continue
