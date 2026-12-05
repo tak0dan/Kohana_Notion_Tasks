@@ -2,6 +2,12 @@
 
 Усі робочі дні, новіші зверху. Час береться з історії Git. Той самий журнал окремим файлом: **[WORKLOG.md](WORKLOG.md)**.
 
+### 5 грудня 2026
+
+| Час | Що зроблено | Файли |
+|---|---|---|
+| вечір | Створено новий складний mock exam для Research Methodology та HRM; до кожного додано розгорнуті відповіді й критерії оцінювання. Підготовлено повні навчальні посібники з термінами, поясненнями, прикладами застосування й відмінностями між поняттями. | [HRM mock exam](2026-12-04_HRM_Study_Pack/2026-12-05_HRM_master_mock_exam.md), [HRM guide](2026-12-04_HRM_Study_Pack/2026-12-05_HRM_comprehensive_study_guide.md), [Research Methods mock exam](2026-12-04_BSc2_Research_Methods_Study_Pack/2026-12-05_Research_Methods_master_mock_exam.md), [Research Methods guide](2026-12-04_BSc2_Research_Methods_Study_Pack/2026-12-05_Research_Methods_comprehensive_study_guide.md) |
+
 ### 4 грудня 2026
 
 | Час | Що зроблено | Файли |

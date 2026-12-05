@@ -6,6 +6,8 @@ Cover all five lecture decks (Sessions 1–7) and the assigned 69-page Chapter 1
 
 For explanations of concepts and examples of exam application, use the [exam study material](2026-12-04_Research_Methods_exam_study_material.md) alongside this schedule.
 
+For full course coverage, use the [comprehensive guide](2026-12-05_Research_Methods_comprehensive_study_guide.md). Then attempt the [new mock exam](2026-12-05_Research_Methods_master_mock_exam.md) under timed, closed-book conditions before checking the marking guide.
+
 ## Before starting
 
 Keep the PDFs in this folder. Use a timer and one page for a **research workflow map**. For each block, close the PDF for the final 10 minutes and write or say what you remember. Mark gaps, then reopen only to correct them.
