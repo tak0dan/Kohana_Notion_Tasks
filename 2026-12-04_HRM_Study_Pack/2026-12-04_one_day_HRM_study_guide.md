@@ -4,6 +4,8 @@
 
 Cover all supplied Sessions 1–8 materials in one day: ten PDFs (about 260 pages) plus the combined slide deck. Because that is too much for slow line-by-line reading, make one brisk pass through every PDF, then spend the remaining time retrieving and applying the central ideas. Use the [exam study material](2026-12-04_HRM_exam_study_material.md) to understand and apply concepts, and the [short review](2026-12-04_HRM_review_and_key_points.md) as a checklist.
 
+For full definitions and course coverage, use the [comprehensive guide](2026-12-05_HRM_comprehensive_study_guide.md). After studying, sit the [mock exam](2026-12-05_HRM_master_mock_exam.md) closed-book and timed; check its answer guide only afterward.
+
 For each block, use this loop: **scan headings and figures → read definitions and explanations → close the PDF → recall the main idea and one example → check gaps**. Write compact notes from memory; do not copy paragraphs.
 
 ## Schedule
