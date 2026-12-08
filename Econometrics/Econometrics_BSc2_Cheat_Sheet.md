@@ -163,24 +163,676 @@ Every inferential method below follows the same logic: describe the sample (grap
 - **β** = P(don't reject H₀ | H₁ true). The **power** of a test is 1 − β.
 - α and β cannot both be minimised at once (lowering one raises the other for a fixed sample size). We **fix α** (the more serious error is wrongly claiming an effect) and let β be whatever it is. This is why "not reject" is a weak conclusion: β is not controlled.
 
-### 1.3 Mechanics of a test (the 5 steps — same for every test in this chapter)
-1. **State H₀ and H₁.**
-2. **Check validity conditions** (normality, sample size, expected counts…). A test is only reliable if its assumptions hold.
-3. **Compute the test statistic**: a number computed from the sample whose distribution is **known if H₀ is true** (Normal, Student **t**, **χ²**, Fisher **F**). It measures "how far is the sample from what H₀ predicts?" — large values = far from H₀.
-4. **Get the p-value** (software gives it) = probability, *assuming H₀ true*, of obtaining a statistic **at least as extreme** as the one observed. Small p-value ⇒ the sample would be very surprising under H₀ ⇒ doubt H₀.
-5. **Decide**:
-   - **p-value ≤ α** → **reject H₀** → result is **statistically significant**.
-   - **p-value > α** → **do not reject H₀** → **not significant (ns)**.
-   - Equivalent **critical-value approach**: reject H₀ if the observed statistic falls in the rejection region (e.g. |t_obs| > t_{1−α/2}).
 
-### 1.4 Critical values, tails and how to write the conclusion
-- **Two-sided tests** (t-tests, Pearson): H₁ uses "≠", so both very negative and very positive statistics are against H₀ → reject if **|t_obs| > t_{1−α/2}** (α/2 = 2.5 % in each tail when α = 5 %). For large df, t_{0.975} ≈ **1.96** (e.g. t_{0.975}(471) ≈ 1.965).
-- **χ² test**: χ² ≥ 0 and only *large* values contradict independence → rejection region is **only the right tail**: reject if χ²_obs > q_{1−α}. For 2 df, q_{0.95} = **5.99**.
-- **p-value vs critical value** always give the same decision. Example: χ²_obs = 79.7 ≫ 5.99, so p is tiny.
-- **Writing a conclusion (exam template):** "p-value = … ≤ α = 5 %, so we reject H₀: at the 5 % level there is a significant [linear correlation / relationship / difference of means] between X (…) and Y (…)." If p > α: "we do not reject H₀: no significant [relationship] was detected."
-- **Significant ≠ important.** With a large n even a tiny r or tiny difference becomes significant; always also report the size (r, difference of means, profiles).
+### 1.3 Mechanics of a Test (The 5 Steps — Same for Every Test in This Chapter)
 
-⚠️ The p-value is **not** the probability that H₀ is true, and a significant result says nothing about the *size* or *importance* of the effect — only that it is unlikely to be chance.
+#### Step 1. State H₀ and H₁
+
+**1. Original formulation**
+
+- **H₀ (Null Hypothesis):** The hypothesis that there is no statistically significant effect, difference, or relationship between the variables being studied.
+- **H₁ (Alternative Hypothesis):** The hypothesis that there is a statistically significant effect, difference, or relationship between the variables being studied.
+
+**2. Simplified explanation**
+
+Before performing a statistical test, we establish two possible explanations:
+
+- **H₀:** Nothing is happening. There is no relationship, difference, or effect.
+- **H₁:** Something is happening. There is a relationship, difference, or effect.
+
+Think of a courtroom:
+
+- H₀ = The defendant is presumed innocent.
+- H₁ = The defendant is guilty.
+
+We initially assume H₀ is true. We then collect evidence to determine whether there is enough reason to reject it.
+
+**Example:**
+
+Research question: Does the amount of time spent studying influence exam grades?
+
+- H₀: There is no relationship between studying time and exam grades.
+- H₁: There is a relationship between studying time and exam grades.
+
+Important: H₀ is not necessarily true. It is simply the starting assumption of the statistical test.
+
+---
+
+#### Step 2. Check validity conditions
+
+**1. Original formulation**
+
+Before performing a statistical test, its validity conditions and assumptions must be checked.
+
+Depending on the test, these conditions may include:
+
+- **Normality:** The data follows an approximately normal distribution when required.
+- **Sample size:** The sample contains a sufficient number of observations.
+- **Expected counts:** Expected frequencies are sufficiently large for the statistical approximation to be reliable.
+- **Independence:** Observations are independent of one another.
+
+A statistical test is reliable only when its required assumptions are sufficiently satisfied.
+
+**2. Simplified explanation**
+
+Statistical tests have rules. Before using one, you must check whether your data meets those rules.
+
+Imagine trying to measure temperature using a ruler. You might obtain a number, but it would not be a valid temperature measurement.
+
+The same applies to statistics: using the wrong test or ignoring its assumptions can produce misleading results.
+
+**Examples:**
+
+- **Normality:** Some tests assume that data follows a bell-shaped distribution.
+- **Sample size:** A sample containing only two people might be insufficient for a reliable comparison.
+- **Expected counts:** A Chi-square test requires sufficiently large expected frequencies for its usual approximation.
+- **Independence:** One person's result should not improperly influence another person's result.
+
+**Remember:** Check whether the statistical tool is appropriate before trusting its result.
+
+---
+
+#### Step 3. Compute the test statistic
+
+**1. Original formulation**
+
+A **test statistic** is a numerical value calculated from sample data.
+
+Its probability distribution is known under the assumption that the null hypothesis (H₀) is true.
+
+Common test statistics include:
+
+- **Normal (z):** Standard normal statistic.
+- **Student's t:** Student's t-statistic.
+- **χ²:** Chi-square statistic.
+- **F:** Fisher's F-statistic.
+
+The test statistic measures how far the observed sample results deviate from what would be expected under H₀.
+
+More extreme values generally provide stronger evidence against H₀, with the relevant direction depending on the test.
+
+**2. Simplified explanation**
+
+A test statistic is simply a number that tells us how unusual our observations are compared with what we would expect if H₀ were true.
+
+**Example:**
+
+A school claims that its students score 70 points on average.
+
+You collect results from 100 students and calculate an average of 85 points.
+
+There is a difference of 15 points.
+
+But is this difference meaningful, or could it simply be random variation?
+
+The test statistic helps measure how unusual that difference is.
+
+Different statistical tests use different statistics:
+
+| Statistic | Common application |
+|---|---|
+| z | Testing means or proportions in certain conditions |
+| t | Comparing means or testing correlations |
+| χ² | Testing relationships between categorical variables |
+| F | Comparing variances or multiple group means (ANOVA) |
+
+**Remember:** A test statistic measures how far your observed result is from what H₀ predicts.
+
+For two-sided tests, both large positive and large negative values can be extreme. Therefore, we consider the absolute value.
+
+---
+
+#### Step 4. Get the p-value
+
+**1. Original formulation**
+
+The **p-value** is the probability, assuming that H₀ is true, of obtaining a test statistic at least as extreme as the one observed in the sample.
+
+A small p-value indicates that the observed result would be unlikely under H₀.
+
+Therefore, a sufficiently small p-value provides evidence against the null hypothesis.
+
+**2. Simplified explanation**
+
+The p-value tells us how surprising our result would be if H₀ were actually true.
+
+Imagine flipping a fair coin.
+
+You expect:
+- 50% heads.
+- 50% tails.
+
+You flip it 10 times and get 10 heads.
+
+This is unusual if the coin is fair.
+
+You might start questioning whether the coin is actually fair.
+
+Statistical tests use the same general logic.
+
+**Example A:**
+
+p-value = 0.003 = 0.3%.
+
+If H₀ is true, obtaining a result at least this extreme would be very unlikely.
+
+This gives us evidence against H₀.
+
+**Example B:**
+
+p-value = 0.42 = 42%.
+
+The observed result would not be particularly surprising under H₀.
+
+We therefore do not have sufficient evidence to reject H₀.
+
+**Important distinction:**
+
+The p-value is NOT the probability that H₀ is true.
+
+For example:
+
+- p = 0.03 does not mean there is a 3% probability that H₀ is true.
+- p = 0.03 means that, assuming H₀ is true, the probability of obtaining a result at least as extreme as the observed one is 3%.
+
+These are completely different statements.
+
+---
+
+#### Step 5. Make a decision
+
+**1. Original formulation**
+
+The p-value is compared with the significance level (α).
+
+The most commonly used significance level is:
+
+α = 0.05 = 5%
+
+Decision rules:
+
+- **p-value ≤ α:** Reject H₀. The result is statistically significant.
+- **p-value > α:** Do not reject H₀. The result is not statistically significant.
+
+The equivalent critical-value approach consists of rejecting H₀ when the observed test statistic falls within the rejection region.
+
+**2. Simplified explanation**
+
+After calculating the p-value, we need to decide whether it is small enough to reject H₀.
+
+Alpha (α) is our significance threshold.
+
+The most common value is 0.05, or 5%.
+
+Think of it as a decision boundary.
+
+**Example A:**
+
+- p = 0.003
+- α = 0.05
+
+Since 0.003 ≤ 0.05, we reject H₀.
+
+There is sufficient statistical evidence against H₀.
+
+**Example B:**
+
+- p = 0.42
+- α = 0.05
+
+Since 0.42 > 0.05, we do not reject H₀.
+
+There is insufficient statistical evidence against H₀.
+
+**Why do we say "do not reject" instead of "accept"?**
+
+Not finding evidence against something does not prove that it is true.
+
+For example, if you cannot prove that a coin is biased, that does not automatically prove that it is perfectly fair.
+
+Your experiment might simply be insufficient.
+
+Therefore:
+
+- Reject H₀ = Sufficient evidence against H₀.
+- Do not reject H₀ = Insufficient evidence against H₀.
+
+Never claim that H₀ has been proven true.
+
+---
+
+### 1.4 Critical Values, Tails and How to Write the Conclusion
+
+#### 1. Critical values
+
+**1. Original formulation**
+
+A **critical value** is a threshold determined by the significance level (α), the probability distribution of the test statistic, and, when applicable, the degrees of freedom.
+
+It separates the non-rejection region from the rejection region.
+
+If the observed test statistic falls within the rejection region, H₀ is rejected.
+
+**2. Simplified explanation**
+
+A critical value is a boundary that tells us when a result is extreme enough to reject H₀.
+
+Imagine an exam where 50 points is the minimum passing grade:
+
+- Below 50 = Fail.
+- 50 or above = Pass.
+
+The value 50 is the threshold.
+
+Critical values work similarly in statistics.
+
+For example, if the critical value is 1.96:
+
+- Observed statistic = 2.5 → Reject H₀.
+- Observed statistic = 1.2 → Do not reject H₀.
+
+The exact critical value depends on:
+
+- The statistical test.
+- The significance level.
+- The degrees of freedom (df), when applicable.
+- Whether the test is one-sided or two-sided.
+
+---
+
+#### 2. Tails of a distribution
+
+**1. Original formulation**
+
+The tails of a probability distribution represent its extreme regions.
+
+Depending on the alternative hypothesis, the rejection region can be:
+
+- **Two-sided:** Both tails contain rejection regions.
+- **One-sided:** Only one tail contains the rejection region.
+
+The location of the rejection region depends on the alternative hypothesis and the distribution of the test statistic.
+
+**2. Simplified explanation**
+
+Imagine a bell-shaped curve.
+
+Most observations are concentrated around the middle. Very unusual observations are found at the edges.
+
+These edges are called **tails**.
+
+There are two main possibilities:
+
+- Two-sided test: Both unusually high and unusually low values matter.
+- One-sided test: Only unusually high OR unusually low values matter.
+
+The type of test depends on what you are investigating.
+
+---
+
+#### 3. Two-sided tests (≠)
+
+**1. Original formulation**
+
+Two-sided tests are used when the alternative hypothesis states that a parameter differs from a specified value.
+
+The alternative hypothesis uses the symbol:
+
+H₁: Parameter ≠ Specified value
+
+Both positive and negative extreme test statistics provide evidence against H₀.
+
+For a two-sided Student's t-test:
+
+|t_obs| > t_(1−α/2)
+
+When α = 0.05:
+
+- Left tail = 0.025 (2.5%).
+- Right tail = 0.025 (2.5%).
+
+For sufficiently large degrees of freedom, the critical value approaches 1.96.
+
+For example:
+
+t_0.975(471) ≈ 1.965.
+
+**2. Simplified explanation**
+
+A two-sided test is used when you want to know whether something is different, without caring about which direction the difference goes.
+
+**Example:**
+
+You want to investigate whether boys and girls have different average exam grades.
+
+Your hypotheses:
+
+- H₀: Average grades are equal.
+- H₁: Average grades are different.
+
+You do not care which group scores higher.
+
+You only care whether a difference exists.
+
+Therefore, both directions matter.
+
+If α = 0.05, we divide it between the two tails:
+
+- Left side = 2.5%.
+- Right side = 2.5%.
+
+For a large sample, the critical values are approximately:
+
+-1.96 and +1.96.
+
+Decision rule:
+
+|t_obs| > 1.96 → Reject H₀.
+
+Examples:
+
+| Observed t | Absolute value | Decision |
+|---|---:|---|
+| 2.5 | 2.5 | Reject H₀ |
+| -2.5 | 2.5 | Reject H₀ |
+| 1.2 | 1.2 | Do not reject H₀ |
+| -1.2 | 1.2 | Do not reject H₀ |
+
+The absolute value removes the negative sign.
+
+**Important:** 1.96 is an approximation based on the standard normal distribution. Student's t critical values depend on degrees of freedom.
+
+For example:
+
+t_0.975(471) ≈ 1.965.
+
+---
+
+#### 4. Chi-square tests (χ²)
+
+**1. Original formulation**
+
+The Chi-square test is commonly used to examine relationships between categorical variables.
+
+For a Chi-square test of independence:
+
+- **H₀:** The two categorical variables are independent.
+- **H₁:** The two categorical variables are associated.
+
+The Chi-square statistic is always non-negative:
+
+χ² ≥ 0
+
+Large Chi-square values indicate substantial differences between observed and expected frequencies under H₀.
+
+Consequently, the rejection region is located exclusively in the right tail.
+
+Decision rule:
+
+χ²_obs > q_(1−α)
+
+For 2 degrees of freedom and α = 0.05:
+
+q_0.95 = 5.99.
+
+**2. Simplified explanation**
+
+The Chi-square test helps us determine whether two categorical variables are related.
+
+**Example:**
+
+You want to investigate whether gender is related to preferred gaming platform.
+
+You collect the following data:
+
+| | PC | Console |
+|---|---:|---:|
+| Boys | 40 | 20 |
+| Girls | 15 | 25 |
+
+You want to know whether gender and gaming platform preference are connected.
+
+Your hypotheses:
+
+- H₀: Gender and gaming platform preference are independent.
+- H₁: Gender and gaming platform preference are associated.
+
+The Chi-square test compares what you actually observed with what you would expect if there were no relationship.
+
+**Why only the right tail?**
+
+Because Chi-square values cannot be negative.
+
+Small values indicate that observed and expected counts are relatively close.
+
+Large values indicate that they differ substantially.
+
+**Example:**
+
+- α = 0.05.
+- Degrees of freedom = 2.
+- Critical value = 5.99.
+- Observed Chi-square = 79.7.
+
+Compare:
+
+79.7 > 5.99
+
+Decision: Reject H₀.
+
+There is statistically significant evidence of an association between gender and gaming platform preference.
+
+---
+
+#### 5. p-value versus critical-value approach
+
+**1. Original formulation**
+
+The p-value approach and critical-value approach are two equivalent methods of hypothesis testing.
+
+Both produce the same statistical decision when the same significance level and test are used.
+
+**p-value approach:**
+
+- Reject H₀ if p-value ≤ α.
+- Do not reject H₀ if p-value > α.
+
+**Critical-value approach:**
+
+- Reject H₀ if the observed statistic falls within the rejection region.
+- Do not reject H₀ otherwise.
+
+**2. Simplified explanation**
+
+There are simply two different ways of making the same decision.
+
+**Method A: Compare the p-value with alpha.**
+
+Example:
+
+p = 0.001  
+α = 0.05
+
+0.001 ≤ 0.05 → Reject H₀.
+
+**Method B: Compare the observed statistic with the critical value.**
+
+Example:
+
+Observed χ² = 79.7  
+Critical χ² = 5.99
+
+79.7 > 5.99 → Reject H₀.
+
+Both methods give the same answer.
+
+You generally do not need to perform both calculations unless the exam specifically asks for them.
+
+---
+
+#### 6. Writing statistical conclusions
+
+**1. Original formulation**
+
+A statistical conclusion should state:
+
+1. The calculated p-value.
+2. The significance level (α).
+3. Whether H₀ is rejected or not rejected.
+4. The interpretation of the result in the context of the research question.
+
+When p-value ≤ α:
+
+Reject H₀. There is statistically significant evidence of a relationship, difference, or effect.
+
+When p-value > α:
+
+Do not reject H₀. There is insufficient statistical evidence of a relationship, difference, or effect.
+
+**2. Simplified explanation**
+
+Knowing the calculations is not enough. You must also explain what your results mean.
+
+There are two standard conclusion formats.
+
+**Case A: Statistically significant result**
+
+Given:
+
+- p-value = 0.003.
+- α = 0.05.
+
+Example conclusion:
+
+"Since the p-value (0.003) is smaller than the significance level (α = 0.05), we reject H₀. There is a statistically significant relationship between hours of studying and exam grades at the 5% significance level."
+
+**Case B: Not statistically significant**
+
+Given:
+
+- p-value = 0.42.
+- α = 0.05.
+
+Example conclusion:
+
+"Since the p-value (0.42) is greater than the significance level (α = 0.05), we do not reject H₀. There is insufficient statistical evidence to conclude that a relationship exists between hours of studying and exam grades."
+
+**Important wording:**
+
+- Significant = Sufficient evidence of a relationship or difference.
+- Not significant = Insufficient evidence to establish a relationship or difference.
+
+Do not claim that a relationship definitely does not exist just because the test is not significant.
+
+---
+
+#### 7. Statistical significance versus practical importance
+
+**1. Original formulation**
+
+Statistical significance does not necessarily imply practical or real-world importance.
+
+A sufficiently large sample can make even very small effects statistically significant.
+
+Therefore, statistical results should also be interpreted using measures of effect size.
+
+Examples include:
+
+- **Pearson's r:** Measures the strength and direction of a linear correlation.
+- **Difference of means:** Measures the difference between group averages.
+- **Cramér's V:** Measures the strength of association between categorical variables.
+
+**2. Simplified explanation**
+
+A result can be statistically significant but practically meaningless.
+
+Imagine testing a new teaching method using 100,000 students.
+
+Your results:
+
+- Old method: Average score = 75.00.
+- New method: Average score = 75.05.
+- p-value = 0.001.
+
+The result is statistically significant.
+
+However, the new method improves the average score by only 0.05 points.
+
+Does that really matter?
+
+Probably not very much.
+
+The sample is so large that even a tiny difference can become statistically significant.
+
+**Two different concepts:**
+
+| Concept | Meaning |
+|---|---|
+| Statistical significance | Is the result unlikely under H₀? |
+| Practical significance | Is the observed effect large enough to matter in real life? |
+
+**What is effect size?**
+
+Effect size tells us how large or strong the observed effect actually is.
+
+Examples:
+
+- Pearson's r measures the strength and direction of a linear relationship.
+- Difference of means tells us how far apart two group averages are.
+- Cramér's V measures the strength of association between categorical variables.
+
+**Remember:** A small p-value does not automatically mean a large or important effect.
+
+---
+
+### 1.5 Complete Exam Cheat Sheet
+
+#### The five steps
+
+1. State H₀ and H₁.
+2. Check validity conditions and assumptions.
+3. Calculate the test statistic.
+4. Obtain the p-value.
+5. Compare the p-value with α and make a decision.
+
+#### Decision rules
+
+| Condition | Decision |
+|---|---|
+| p ≤ 0.05 | Reject H₀ |
+| p > 0.05 | Do not reject H₀ |
+
+#### Critical values
+
+| Test | Rejection rule |
+|---|---|
+| Two-sided t-test | |t_obs| > t critical |
+| Two-sided Pearson correlation | |t_obs| > t critical |
+| Chi-square test | χ²_obs > χ² critical |
+
+#### Important critical values
+
+- Two-sided normal test, α = 0.05: ±1.96.
+- Chi-square test, 2 degrees of freedom, α = 0.05: 5.99.
+
+#### Golden rules
+
+1. The p-value is NOT the probability that H₀ is true.
+2. Never say that H₀ has been proven true.
+3. Statistical significance does NOT mean practical importance.
+4. Always consider effect size.
+5. A small p-value provides evidence against H₀.
+6. A large p-value means insufficient evidence to reject H₀.
+7. Always interpret the result in the context of the research question.
+
+#### Final concept to remember
+
+Statistical hypothesis testing follows one fundamental idea:
+
+**Start by assuming H₀ is true. Calculate how unusual your observed results would be under that assumption. If the results are sufficiently unusual, reject H₀. Otherwise, do not reject it.**
+
+Everything in these sections is built around this principle.
+
 
 ---
 ## 2. Two quantitative variables (X explanatory, Y response)
