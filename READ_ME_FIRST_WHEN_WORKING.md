@@ -41,8 +41,9 @@ tasks/<date>_<Name>/
 ## 5. Notes, labels and disclaimers
 
 - **Never put AI notes, "draft" labels, AI-use declarations or "check and rewrite" remarks inside a deliverable** (document, PDF, slides, speaker notes). The user rewrites drafts on their own and does not want them there.
+- AI use is recorded in one place, [`AI_USE.md`](AI_USE.md): file, tool, date, kind of help.
 - If a caveat is worth keeping (unverified numbers, missing data, what still needs the user), put it in a **separate file** in the task folder, for example `NOTES.md`. Say in chat what you recorded there.
-- Exception: if the course itself requires an AI-use declaration, ask first; do not add it silently.
+- Exception: if the course itself requires an AI-use declaration inside the work, ask first; do not add it silently.
 - Mark real facts with sources and mark gaps as gaps. Do not invent numbers, names, quotes or links.
 
 ## 6. Language and style

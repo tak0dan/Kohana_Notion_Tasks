@@ -13,8 +13,7 @@ Every task keeps the same order of parts, so a reader always knows where to look
 3. **One section per assignment part,** in the assignment’s own order and wording («Завдання І…», «Завдання ІІ…», or the numbered questions of the methodology). Nothing the assignment does not ask for gets its own section.
 4. **Table(s)** with the caption the assignment uses («Таблиця 2.1 – …»).
 5. **Conclusion** directly under each table or analysis, followed by a programme of actions where the method calls for one.
-6. **AI note:** one or two sentences, set apart with an asterisk, just before the control questions.
-7. **Answers to control questions,** as the last section.
+6. **Answers to control questions,** as the last section.
 
 ## Visual format
 
@@ -40,7 +39,7 @@ Write "по суті": answer exactly what the assignment asks, in Ukrainian, wi
 
 **Style**
 
-- Language: Ukrainian, neutral academic register; first person («я визначила») only in the AI note.
+- Language: Ukrainian, neutral academic register; no first-person AI statements inside the document.
 - First sentence of each section gives the answer; details follow.
 - Sentences under about 25 words; paragraphs of two or three sentences.
 - Concrete over general: «букет за 10 хвилин», not «зручний сервіс»; «мінімальна сума замовлення для доставки», not «розумні умови».
@@ -58,7 +57,6 @@ Write "по суті": answer exactly what the assignment asks, in Ukrainian, wi
 | Conclusion under a table | 3–5 sentences, with the key numbers |
 | Programme of actions | 5–7 numbered actions, one line each |
 | Control question answer | 1–3 sentences, ideally with one FloraLab example |
-| AI note | 1–2 sentences |
 
 If a detail is not needed to answer the assignment (equipment list, room layout, staff schedules), leave it out, even if it exists in earlier work.
 
@@ -89,7 +87,7 @@ Calculation rules:
 - Rankings must be defensible: the most serious factor (the war) gets the highest importance.
 - External figures name their source and date in the text and link it in a sources list.
 
-## Conclusions, control questions and AI note
+## Conclusions, control questions and AI use
 
 **Conclusions** start with the result and its number, then what it means for FloraLab, then what to do.
 
@@ -103,11 +101,7 @@ Calculation rules:
 - Answer with the textbook definition first, then one FloraLab example where it fits.
 - Where textbooks disagree (e.g. whether the internal environment is part of the microenvironment), follow the lecture and name the approach («за підходом Ф. Котлера»).
 
-**AI note** is one or two sentences, marked with an asterisk, placed before the control questions. It says what the author did alone and what the AI assistant was used for, matched to that task. Template used in task 2:
-
-> \* ШІ Claude я використала для перевірки розрахунків ETOM-матриці, звірки цифр із першим завданням і редагування окремих формулювань. Фактори середовища, їхні оцінки та програму дій я визначила самостійно.
-
-The note must describe what actually happened in that task.
+**AI use** is never written inside a document. Record it in [`AI_USE.md`](AI_USE.md) in the repo root: link to the file, tool, date and what the assistant did. The record must describe what actually happened in that task.
 
 ## Checklist before submitting
 
@@ -119,6 +113,6 @@ The note must describe what actually happened in that task.
 - [ ] No contradictions inside the text (e.g. seasonality, «немає досліджень» next to cited studies).
 - [ ] Each conclusion ends with concrete actions, not general wishes.
 - [ ] Control questions: none missing, none duplicated, each answered in 1–3 sentences.
-- [ ] AI note present and true to what was done.
+- [ ] No AI note in the document; entry added to `AI_USE.md`.
 - [ ] Sources named with date and link for every outside figure.
 - [ ] Length within about 3–5 pages; nothing included only because it was available.

@@ -2,7 +2,6 @@ from docx import Document
 from docx.shared import Pt, RGBColor, Cm
 from docx.oxml.ns import qn
 
-AI = "* Під час виконання я використала ШІ Claude: він {}."
 
 def new(n, title, context):
     d = Document()
